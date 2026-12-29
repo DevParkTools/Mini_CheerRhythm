@@ -1,4 +1,15 @@
 const PTHEME=[['#2a1a5e','#14284f','#7fd1ff'],['#4a1a5e','#2a1445','#ff8fd0'],['#5e2a1a','#3a1a14','#ffb84d'],['#0a1030','#1c1c66','#9fb3ff'],['#3a0f5a','#7b2d8f','#ffd23f']];
+function drawPtrRibbon(){
+  for(const [id,p] of ptrs){
+    let r=ptrRib.get(id);
+    if(!r){r=new DPGfx.Ribbon(14);ptrRib.set(id,r);}
+    r.push(p.x,p.y);
+  }
+  for(const [id,r] of ptrRib){
+    if(!ptrs.has(id)){r.fade();r.fade();if(r.len<3){ptrRib.delete(id);continue;}}
+    r.draw(g,1.7*U,PTHEME[G.si][2],0.75,'#ffffff');
+  }
+}
 function drawPlayArea(now){
   g.save();g.beginPath();g.rect(playR.x,playR.y,playR.w,playR.h);g.clip();
   const q=g.createLinearGradient(0,playR.y,0,playR.y+playR.h);
@@ -25,6 +36,7 @@ function drawPlayArea(now){
   drawPops(now);
   drawFx();
   g.restore();
+  if(DPGfx.on)drawPtrRibbon();
   g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.8)';
   for(const p of ptrs.values()){g.beginPath();g.arc(p.x,p.y,2.2*U,0,TAU);g.stroke();}
   g.fillStyle='#ffd23f';g.fillRect(playR.x,playR.y,playR.w*clamp(now/G.dur,0,1),Math.max(3,0.8*U));

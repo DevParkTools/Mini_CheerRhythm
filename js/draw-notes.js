@@ -45,6 +45,11 @@ function drawSlider(o,now,R,ar){
   }
   if(o.headHit&&!o.done){
     const bp=ballPos(o,now);
+    if(DPGfx.on){
+      if(slideOf!==o){slideOf=o;slideRib.clear();}
+      if(!G.paused)slideRib.push(bp.x,bp.y);
+      slideRib.draw(g,R*0.8,o.col,0.6,'#ffffff');
+    }
     spr('ball_'+Math.max(0,COLORS.indexOf(o.col)),bp.x-R*0.94,bp.y-R*0.94,R*1.88,R*1.88);
     if(o.tr){g.beginPath();g.arc(bp.x,bp.y,R*2.1,0,TAU);g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.7)';g.stroke();}
   }

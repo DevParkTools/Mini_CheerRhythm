@@ -44,6 +44,7 @@ function drawStory(now){
   const icon=brk?'':G.gauge>=70?'love':G.gauge<25?'alert':'';
   drawScene(storyR,G.si,mood,now/G.spb,G.gauge>=50?'happy':'worried',rk0||(cb?'good':''),{cm,act:brk?(G.brkMood==='good'?'c':'d'):cb?'c':'i',lt:clamp(G.combo/30,0,1),bp,shake:G.sk,icon});
   drawStoryFx();
+  if(G.kick>0&&DPGfx.on)DPGfx.radial(g,(storyR.x+storyR.w/2)*dpr,(storyR.y+storyR.h*0.5)*dpr,G.kick,storyR.x*dpr,storyR.y*dpr,storyR.w*dpr,storyR.h*dpr);
   if(G.gsh>0){g.fillStyle='rgba(255,60,60,'+(G.gsh*0.22)+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
   if(G.kick>0){g.fillStyle='rgba(255,255,255,'+(G.kick*0.25)+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
   if(G.gv<25){g.fillStyle='rgba(255,0,0,'+(0.06+0.06*Math.sin(tt*10))+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}

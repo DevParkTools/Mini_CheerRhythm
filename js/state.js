@@ -34,6 +34,8 @@ let S='title',G={df:0,si:0,page:0};
 let btns=[],pops=[],cheat=0,toast={s:'',u:0};
 const ptrs=new Map();
 let DT=0.016,sps=[],fxs=[],rips=[],cmb={n:0,t:-9},cs={arr:[],i:0,t0:0,t00:0,sqv:0,kind:'in'},cam={z:1,fx:0.5,fy:0.5},pcam={z:1,fx:0.5,fy:0.5};
+const ptrRib=new Map(),slideRib=new DPGfx.Ribbon(16);
+let slideOf=null;
 let ac=null,mg=null,nb=null,bus=null;
 const SB=[],EV=[];
 

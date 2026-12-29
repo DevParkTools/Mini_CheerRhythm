@@ -1,4 +1,5 @@
 const BGV=[[1,1,1,0,0,0,0,0],[1,1,1,1,0,0,0],[1,0,0,0,0,0,0],[1,1,1,1,0,0,0],[1,1,1,0,0,0,0]];
+const LAMP=['#ffdc78','#ff78c8','#78c8ff'];
 const CAMS={w:[1,0.5,0.5],h:[1.55,0.5,0.42],c:[2.4,0.5,0.3],s:[1.5,0.5,0.72]};
 function drawScene(r,si,mood,beat,smood,rk,o){
   o=o||{};
@@ -16,6 +17,7 @@ function drawScene(r,si,mood,beat,smood,rk,o){
       const ph=Math.sin(tt*1.3+k*2.1),bx=r.x+r.w*(0.2+k*0.3)+ph*r.w*0.1;
       g.fillStyle=['rgba(255,220,120,','rgba(255,120,200,','rgba(120,200,255,'][k]+(0.05+0.14*o.lt+0.08*o.bp)+')';
       g.beginPath();g.moveTo(bx-r.w*0.02,r.y);g.lineTo(bx+r.w*0.02,r.y);g.lineTo(bx+ph*r.w*0.25+r.w*0.14,r.y+r.h*0.78);g.lineTo(bx+ph*r.w*0.25-r.w*0.14,r.y+r.h*0.78);g.closePath();g.fill();
+      if(DPGfx.on)DPGfx.flare(g,bx,r.y+r.h*0.03,r.x+r.w*0.5,r.y+r.h*0.5,Math.min(r.w,r.h)*0.2,(0.12+0.45*o.lt)*(0.55+0.45*o.bp),LAMP[k]);
     }
   }
   if(si===4){
