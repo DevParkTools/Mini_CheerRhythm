@@ -1,0 +1,16 @@
+const cv=document.getElementById('c');
+const g=cv.getContext('2d');
+const TAU=Math.PI*2;
+const LW=512,LH=384;
+const FONT='"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const mod=(v,m)=>((v%m)+m)%m;
+const SCALES=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10]];
+const DIFFS=['썸','고백','프러포즈'];
+const WIN=[[0.085,0.15,0.21],[0.07,0.125,0.18],[0.055,0.105,0.15]];
+const AR=[1.25,0.95,0.7];
+const RAD=[44,38,34];
+const SPIN=[1.6,2.2,2.8];
+const PEN=[5,6.5,8];
+const DRAIN=[0.5,0.8,1.1];
+const COLORS=['#ff6b8b','#ffb84d','#4cd9a0','#4db5ff','#b987ff'];
