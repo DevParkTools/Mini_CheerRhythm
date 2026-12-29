@@ -46,3 +46,4 @@ function drawVersusWait(){
   otxt((G.si+1)+'. '+SONGS[G.si].t,W/2,H*0.72,Math.min(6*U,W*0.07),'#ffd23f');
   txt('하트를 박자에 맞춰 터치하세요',W/2,H*0.82,Math.min(4*U,W*0.045),'#fff','center','800');
 }
+DPRotate.button({css:'right:12px;bottom:12px',when:()=>(S==='title'||S==='settings')&&!mp.busy});
