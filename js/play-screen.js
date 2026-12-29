@@ -16,8 +16,6 @@ function drawPlayArea(now){
   const th=PTHEME[G.si];q.addColorStop(0,th[0]);q.addColorStop(1,th[1]);
   g.fillStyle=q;g.fillRect(playR.x,playR.y,playR.w,playR.h);
   g.globalAlpha=0.16;cover('bg_'+G.si+'_0',playR.x,playR.y,playR.w,playR.h,0.5);g.globalAlpha=1;
-  g.fillStyle='rgba(255,255,255,'+(0.05*(1-mod(now/G.spb,1)))+')';
-  g.fillRect(playR.x,playR.y,playR.w,playR.h);
   for(let i=0;i<14;i++){
     const sx=playR.x+mod(i*173.7+tt*(12+(i%4)*6),playR.w+80)-40,sy=playR.y+mod(i*91.3-tt*(10+(i%3)*8),playR.h+80)-40;
     g.globalAlpha=0.07+0.04*((i%3)+1)*(1-mod(now/G.spb,1)*0.4);

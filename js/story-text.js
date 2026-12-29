@@ -39,15 +39,14 @@ function drawStory(now){
   const tg=brk?(G.brkMood==='good'?CAMS.h:CAMS.c):CAMS.w,k=Math.min(1,DT*3);
   pcam.z+=(tg[0]-pcam.z)*k;pcam.fx+=(tg[1]-pcam.fx)*k;pcam.fy+=(tg[2]-pcam.fy)*k;
   const bp=1-mod(now/G.spb,1),down=mod(now/G.spb,4)<1?1:0.5;
-  const cm={z:pcam.z*(1+0.03*bp*bp*bp*down+G.kick*0.05),fx:pcam.fx,fy:pcam.fy};
+  const cm={z:pcam.z*(1+0.006*bp*bp*bp*down+G.kick*0.015),fx:pcam.fx,fy:pcam.fy};
   const mood=G.gauge>=65?'happy':G.gauge>=30?'worried':'sad',cb=G.combo>=20,rk0=G.react.u>now?G.react.k:'';
   const icon=brk?'':G.gauge>=70?'love':G.gauge<25?'alert':'';
   drawScene(storyR,G.si,mood,now/G.spb,G.gauge>=50?'happy':'worried',rk0||(cb?'good':''),{cm,act:brk?(G.brkMood==='good'?'c':'d'):cb?'c':'i',lt:clamp(G.combo/30,0,1),bp,shake:G.sk,icon});
   drawStoryFx();
-  if(G.kick>0&&DPGfx.on)DPGfx.radial(g,(storyR.x+storyR.w/2)*dpr,(storyR.y+storyR.h*0.5)*dpr,G.kick,storyR.x*dpr,storyR.y*dpr,storyR.w*dpr,storyR.h*dpr);
-  if(G.gsh>0){g.fillStyle='rgba(255,60,60,'+(G.gsh*0.22)+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
-  if(G.kick>0){g.fillStyle='rgba(255,255,255,'+(G.kick*0.25)+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
-  if(G.gv<25){g.fillStyle='rgba(255,0,0,'+(0.06+0.06*Math.sin(tt*10))+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
+  if(G.gsh>0){g.fillStyle='rgba(255,60,60,'+(G.gsh*0.1)+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
+  if(G.kick>0){g.fillStyle='rgba(255,255,255,'+(G.kick*0.06)+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
+  if(G.gv<25){g.fillStyle='rgba(255,0,0,'+0.07+')';g.fillRect(storyR.x,storyR.y,storyR.w,storyR.h);}
   G.bk+=((brk?1:0)-G.bk)*Math.min(1,DT*4);
   if(G.bk>0.01){
     g.save();g.beginPath();g.rect(storyR.x,storyR.y,storyR.w,storyR.h);g.clip();

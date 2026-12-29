@@ -40,7 +40,7 @@ function drawCut(){
     txt((Math.min(cs.i,cs.arr.length-1)+1)+' / '+cs.arr.length,W-3*U,H-bh/2,3*U,'#fff','right','800');
     if(el*30>=sh[1].length&&mod(tt,1.2)<0.8)txt('터치해서 계속',W/2,H-bh/2,3*U,'#ffd23f','center','800');
   }
-  const fa=Math.max(1-clamp((tt-cs.t00)/0.9,0,1),1-clamp(since/0.5,0,1)),fl=act==='p'?clamp(1-el/0.25,0,1)*0.5:0;
+  const fa=Math.max(1-clamp((tt-cs.t00)/0.9,0,1),1-clamp(since/0.5,0,1)),fl=act==='p'?clamp(1-el/0.25,0,1)*0.12:0;
   if(fa>0){g.fillStyle='rgba(0,0,0,'+fa+')';g.fillRect(0,0,W,H);}
   if(fl>0){g.fillStyle='rgba(255,255,255,'+fl+')';g.fillRect(0,0,W,H);}
   button(W-18*U,bh/2-3.5*U,16*U,7*U,'건너뛰기',cutSkip,{c1:'#74b9ff',c2:'#4a69bd',fs:2.8*U});
