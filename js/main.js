@@ -15,7 +15,6 @@ function frame(ts){
   else if(S==='play')runPlay(dt);
   else if(S==='result')drawResult();
   else if(S==='finale')drawFinale();
-  else if(S==='settings')drawSettings();
   else if(S==='howto')drawHowto();
   if(tt<toast.u)otxt(toast.s,W/2,H*0.5,4.5*U,'#ffd23f');
 }

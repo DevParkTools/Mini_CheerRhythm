@@ -14,17 +14,11 @@ function vsDrawJam(){
   g.globalAlpha=1;
 }
 
-let vsQuitAt=0;
-function vsQuit(){
-  const n=Date.now();
-  if(n-vsQuitAt<2500){mp.leave();return;}
-  vsQuitAt=n;
-  mp.toast('한 번 더 누르면 대전을 그만둡니다');
-}
+function vsQuit(){DPSettings.open('game');}
 
 const mp=DPMulti.setup({
   game:'Mini_CheerRhythm',version:1,title:'응원단 대결',desc:'같은 노래로 점수를 겨룹니다. 20콤보마다 상대 화면에 딴소리 말풍선을 띄웁니다.',
-  rule:'score',time:82,aiScore:[16000,30000,48000],aiStep:50,attackEvery:0,attackText:'상대 응원단이 끼어들었다!',hudTop:44,
+  rule:'score',time:82,aiScore:[8000,16000,32000],aiStep:50,attackEvery:0,attackText:'상대 응원단이 끼어들었다!',hudTop:44,
   theme:{accent:'#ff5e8a',accentInk:'#ffffff',bg:'#fff0f6',ink:'#2a1555',line:'#2a1555'},
   onPrepare(m){
     if(ac&&bus)bus.disconnect();
@@ -46,4 +40,4 @@ function drawVersusWait(){
   otxt((G.si+1)+'. '+SONGS[G.si].t,W/2,H*0.72,Math.min(6*U,W*0.07),'#ffd23f');
   txt('하트를 박자에 맞춰 터치하세요',W/2,H*0.82,Math.min(4*U,W*0.045),'#fff','center','800');
 }
-DPRotate.button({css:'right:12px;bottom:12px',when:()=>(S==='title'||S==='settings')&&!mp.busy});
+DPRotate.button({css:'right:12px;bottom:12px',when:()=>S==='title'&&!mp.busy&&!DPSettings.isOpen});

@@ -10,15 +10,14 @@ const PKEY='beatSupporters.v1';
 const IM={};
 let artLeft=0;
 for(const k in ART){
-  const im=new Image();
-  artLeft++;
-  im.onload=im.onerror=()=>{artLeft--;};
+  const im=new Image(),wait=!k.startsWith('bg_')||k==='bg_4_0';
+  if(wait){artLeft++;im.onload=im.onerror=()=>{artLeft--;};}
   im.src=ART[k];
   IM[k]=im;
 }
 const BTNC={'#ff8fb1':'pink','#74b9ff':'blue','#6fe0a8':'green','#ffd23f':'yellow'};
 function spr(k,x,y,w,h){const im=IM[k];if(im)g.drawImage(im,x,y,w,h);}
-let PRG={clear:[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],best:{},all:false,off:0,vol:0.8,seen:0};
+let PRG={clear:[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],best:{},all:false,off:0,vol:0.8,seen:0,vib:1,talk:1};
 function loadPrg(){
   try{const s=localStorage.getItem(PKEY);if(s)PRG=Object.assign(PRG,JSON.parse(s));}catch(e){}
 }
@@ -39,7 +38,7 @@ let ac=null,mg=null,nb=null,bus=null;
 const SB=[],EV=[];
 
 function layout(){
-  dpr=Math.min(window.devicePixelRatio||1,2);
+  dpr=DPQuality.ratio;
   W=window.innerWidth;H=window.innerHeight;
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   U=Math.min(W,H)/100;

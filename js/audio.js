@@ -81,13 +81,14 @@ function sfxHit(j){
   tone('triangle',j===300?1046:j===100?784:587,t,0.09,0.22,6000,0.002,0.06);
   noise(t,0.03,'highpass',5000,0.12);
 }
+function vib(ms){if(PRG.vib&&navigator.vibrate)navigator.vibrate(ms);}
 function sfxMiss(){tone('sawtooth',140,ac.currentTime,0.18,0.18,400,0.005,0.12);}
 function sfxTick(){tone('sine',1568,ac.currentTime,0.05,0.1,6000,0.002,0.03);}
 function sfxBeep(t,f,d){tone('square',f,t,d,0.18,4000,0.005,0.05);}
 function speak(txt){
-  if(!('speechSynthesis' in window))return;
+  if(!('speechSynthesis' in window)||!PRG.talk||PRG.vol<=0)return;
   const u=new SpeechSynthesisUtterance(txt);
-  u.lang='en-US';u.rate=0.95;u.pitch=1.2;
+  u.lang='en-US';u.rate=0.95;u.pitch=1.2;u.volume=PRG.vol;
   speechSynthesis.cancel();speechSynthesis.speak(u);
 }
 function pump(){

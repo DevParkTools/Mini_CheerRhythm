@@ -5,7 +5,8 @@ function tryHit(lx,ly,now){
     const o=G.objs[i];
     if(o.done||o.type==='p'||(o.type==='s'&&o.headHit))continue;
     if(o.t-now>w[2])return;
-    if(Math.hypot(lx-o.x,ly-o.y)>G.R*1.1)return;
+    if(Math.hypot(lx-o.x,ly-o.y)>G.R*1.3)return;
+    vib(8);
     const dt=Math.abs(now-o.t),j=dt<=w[0]?300:dt<=w[1]?100:50;
     if(o.type==='c')finish(o,j,now);
     else{o.headHit=true;o.headJ=j;sfxHit(j);G.gauge=Math.min(100,G.gauge+0.5);}

@@ -1,7 +1,7 @@
 function wrap(t,maxW){
   const out=[];let line='';
   for(const ch of t){
-    if(g.measureText(line+ch).width>maxW&&line){out.push(line);line=ch===' '?'':ch;}
+    if(line&&'.,!?'.indexOf(ch)<0&&g.measureText(line+ch).width>maxW){out.push(line);line=ch===' '?'':ch;}
     else line+=ch;
   }
   if(line)out.push(line);

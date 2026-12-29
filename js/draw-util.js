@@ -17,10 +17,10 @@ function otxt(s,x,y,fs,col,oc,al){
 function hot(x,y,w,h,fn){btns.push({x,y,w,h,fn});}
 function button(x,y,w,h,label,fn,o){
   o=o||{};
-  const ds=o.dis,im=IM['btn_'+(ds?'gray':BTNC[o.c1]||'pink')],cw=Math.min(h*0.5,w/2);
-  g.drawImage(im,0,0,64,128,x,y,cw,h);
-  g.drawImage(im,64,0,256,128,x+cw-0.5,y,w-cw*2+1,h);
-  g.drawImage(im,320,0,64,128,x+w-cw,y,cw,h);
+  const ds=o.dis,im=IM['btn_'+(ds?'gray':BTNC[o.c1]||'pink')],cw=Math.min(h*0.5,w/2),q=im.width/6,ih=im.height;
+  g.drawImage(im,0,0,q,ih,x,y,cw,h);
+  g.drawImage(im,q,0,q*4,ih,x+cw-0.5,y,w-cw*2+1,h);
+  g.drawImage(im,q*5,0,q,ih,x+w-cw,y,cw,h);
   const tx=o.left?x+h*0.4:x+w/2,al=o.left?'left':'center',fs=o.fs||h*0.4;
   if(!ds)txt(label,tx,y+h/2+fs*0.07,fs,'rgba(40,10,70,.45)',al,'800');
   txt(label,tx,y+h/2,fs,ds?'#9aa0b5':'#fff',al,'800');

@@ -10,7 +10,7 @@ function drawTitle(){
   spr('logo',(W-lw)/2,H*0.22-lh/2+Math.sin(tt*2)*U*0.8,lw,lh);
   if(H>W)otxt('떨리는 고백, 박자로 밀어 드립니다',W/2,H*0.22+lh*0.6,Math.min(fs*0.3,W*0.05),'#fff');
   const sw=Math.min(44*U,W*(W>H?0.3:0.44)),sg=2*U;button(W/2-sw-sg/2,H*0.8,sw,sw*0.28,'출동하기',()=>{S='diff';},{c1:'#ff8fb1',c2:'#e8374a'});button(W/2+sg/2,H*0.8,sw,sw*0.28,'응원 대결',()=>mp.open(),{c1:'#ffd23f',c2:'#ff9f1a'});
-  button(2*U,H-9*U,18*U,7*U,'설정',()=>{S='settings';},{c1:'#74b9ff',c2:'#4a69bd'});
+  button(2*U,H-9*U,18*U,7*U,'설정',()=>DPSettings.open(),{c1:'#74b9ff',c2:'#4a69bd'});
   button(21*U,H-9*U,18*U,7*U,'도움말',()=>{G.hp=0;G.afterHow='title';S='howto';},{c1:'#6fe0a8',c2:'#2fb67c'});
   hot(W-10*U,H-10*U,10*U,10*U,()=>{
     cheat++;
@@ -127,20 +127,4 @@ function drawHowto(){
   wrap(P[p][1],W*0.86).forEach((l,i)=>txt(l,W/2,H*0.76+i*fs*0.95,fs*0.7,'#fff','center','700'));
   txt((p+1)+' / 4',W/2,H*0.9,3*U,'#ffe9f3');
   if(mod(tt,1.2)<0.8)txt(p<3?'터치해서 다음':'터치해서 시작',W/2,H*0.95,3.2*U,'#fff','center','800');
-}
-function drawSettings(){
-  bgGrad('#2b1160','#a53c8f');
-  otxt('설정',W/2,H*0.12,Math.min(8*U,W*0.09),'#fff');
-  const cw=Math.min(W*0.92,100*U),x0=(W-cw)/2,rh=Math.min(H*0.12,12*U),vw=cw*0.26;
-  const row=(y,label,val,dec,inc)=>{
-    txt(label,x0,y+rh/2,rh*0.36,'#fff','left','800');
-    const px=x0+cw-rh;
-    button(px,y,rh,rh,'+',inc,{fs:rh*0.6});
-    txt(val,px-vw/2,y+rh/2,rh*0.4,'#ffd23f','center','900');
-    button(px-vw-rh,y,rh,rh,'-',dec,{fs:rh*0.6,c1:'#74b9ff',c2:'#4a69bd'});
-  };
-  row(H*0.28,'판정 오프셋',(PRG.off>0?'+':'')+PRG.off+'ms',()=>{PRG.off=Math.max(-300,PRG.off-10);savePrg();},()=>{PRG.off=Math.min(300,PRG.off+10);savePrg();});
-  txt('소리가 늦게 들리면 +, 빠르면 -',W/2,H*0.28+rh*1.35,Math.min(3*U,W*0.04),'#ffe9f3');
-  row(H*0.28+rh*2.4,'볼륨',Math.round(PRG.vol*100)+'%',()=>{PRG.vol=Math.max(0,Math.round((PRG.vol-0.1)*10)/10);if(mg)mg.gain.value=PRG.vol;savePrg();},()=>{PRG.vol=Math.min(1,Math.round((PRG.vol+0.1)*10)/10);if(mg)mg.gain.value=PRG.vol;savePrg();});
-  button(2*U,2*U,18*U,7*U,'뒤로',()=>{S='title';},{c1:'#74b9ff',c2:'#4a69bd'});
 }

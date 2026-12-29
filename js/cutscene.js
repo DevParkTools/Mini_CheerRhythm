@@ -33,7 +33,7 @@ function drawCut(){
   g.fillStyle=vg;g.fillRect(0,0,W,H);
   const be=clamp((tt-cs.t00)/0.7,0,1),bh=H*0.11*(1-Math.pow(1-be,3));
   g.fillStyle='#000';g.fillRect(0,0,W,bh);g.fillRect(0,H-bh,W,bh);
-  if(bh>10)otxt(stageTitle(G.si),W/2,bh/2,Math.min(4.4*U,W*0.05),'#fff');
+  if(bh>10)otxt(stageTitle(G.si),W<H?(W-18*U)/2:W/2,bh/2,Math.min(4.4*U,W*0.05),'#fff');
   const r2={x:0,y:bh,w:W,h:H-2*bh};
   dialog(r2,sh[0]==='h'?s.hero:sh[0]==='s'?'응원단':'',sh[1],Math.floor(el*30));
   if(bh>10){

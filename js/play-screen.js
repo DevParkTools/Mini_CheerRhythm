@@ -30,7 +30,7 @@ function drawPlayArea(now){
   g.fillStyle='#ffd23f';g.fillRect(playR.x,playR.y,playR.w*clamp(now/G.dur,0,1),Math.max(3,0.8*U));
   otxt(String(G.score).padStart(7,'0'),playR.x+2.5*U,playR.y+5*U,4.2*U,'#fff','#2a1555','left');
   if(G.combo>1)otxt(G.combo+'x',playR.x+2.5*U,playR.y+playR.h-5*U,6*U,'#ffd23f','#2a1555','left');
-  const bs=7*U,bx=playR.x+playR.w-bs-1.5*U,by=playR.y+2*U;
+  const bs=Math.max(7*U,40),bx=playR.x+playR.w-bs-1.5*U,by=playR.y+2*U;
   rr(bx,by,bs,bs,bs*0.25);g.fillStyle='rgba(0,0,0,.45)';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();
   g.fillStyle='#fff';g.fillRect(bx+bs*0.3,by+bs*0.25,bs*0.14,bs*0.5);g.fillRect(bx+bs*0.56,by+bs*0.25,bs*0.14,bs*0.5);
   if(VS)vsDrawJam();
@@ -71,11 +71,12 @@ function runPlay(dt){
         txt('심호흡 하세요!',W/2,H*0.64,4*U,'#fff','center','800');
       }
     }else{
-      otxt('일시정지',W/2,H*0.25,8*U,'#fff');
+      otxt('일시정지',W/2,H*0.22,8*U,'#fff');
       const bw=Math.min(W*0.7,70*U),bh=Math.min(H*0.12,12*U),x=(W-bw)/2;
-      button(x,H*0.4,bw,bh,'계속하기',resume);
-      button(x,H*0.4+bh*1.3,bw,bh,'다시 시작',()=>{ac.resume();startPlay();},{c1:'#ffd23f',c2:'#ff9f1a'});
-      button(x,H*0.4+bh*2.6,bw,bh,'의뢰 목록',leaveSong,{c1:'#74b9ff',c2:'#4a69bd'});
+      button(x,H*0.35,bw,bh,'계속하기',resume);
+      button(x,H*0.35+bh*1.2,bw,bh,'다시 시작',()=>{ac.resume();startPlay();},{c1:'#ffd23f',c2:'#ff9f1a'});
+      button(x,H*0.35+bh*2.4,bw,bh,'설정',()=>DPSettings.open(),{c1:'#6fe0a8',c2:'#2fb67c'});
+      button(x,H*0.35+bh*3.6,bw,bh,'의뢰 목록',leaveSong,{c1:'#74b9ff',c2:'#4a69bd'});
     }
   }
 }

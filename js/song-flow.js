@@ -1,4 +1,13 @@
-function songNow(){return ac.currentTime-G.T0-G.lat-PRG.off/1000;}
+let clkT=0,clkP=0;
+function audioNow(){
+  const t=ac.currentTime,p=performance.now()/1000;
+  if(ac.state!=='running'){clkT=t;clkP=p;return t;}
+  const e=clkT+p-clkP;
+  clkT=Math.abs(e-t)>0.06?t:e+(t-e)*0.08;
+  clkP=p;
+  return clkT;
+}
+function songNow(){return audioNow()-G.T0-G.lat-PRG.off/1000;}
 function openSong(si){G.si=si;startCut('in');}
 function startPlay(){
   initAudio();
@@ -57,7 +66,7 @@ function finish(o,j,now){
   o.done=true;o.j=j;o.doneAt=now;
   const px=o.type==='s'?o.ex:o.x,py=o.type==='s'?o.ey:o.y;
   if(j===0){
-    G.combo=0;G.n0++;G.gauge-=PEN[G.df];G.react={k:'miss',u:now+0.6};G.sk=1;sfxMiss();
+    G.combo=0;G.n0++;G.gauge-=PEN[G.df];G.react={k:'miss',u:now+0.6};G.sk=1;sfxMiss();vib(30);
   }else{
     G.combo++;if(G.combo>G.maxCombo)G.maxCombo=G.combo;
     G.score+=j+Math.floor(j*Math.min(G.combo,60)/25);
